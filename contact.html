@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل فعاليات المدينة | City Events Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Tajawal', sans-serif; }
+    .hero { background: linear-gradient(135deg, #e3f2fd, #bbdefb); padding: 80px 0; }
+    .flag { width: 32px; height: 22px; cursor: pointer; border: 1px solid #ccc; border-radius: 3px; }
+    .team-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff; }
+  
+  /* Dark mode overrides */
+  body.theme-dark .hero { background: linear-gradient(135deg, #0f0f0f, #1a1a1a) !important; }
+  body.theme-dark .bg-light { background-color: #1e1e1e !important; }
+  body.theme-dark .modal-content { background-color: #2a2a2a; color: #fff; }
+  body.theme-dark .form-control, body.theme-dark .form-select { background-color: #2a2a2a; color: #fff; border-color: #444; }
+  body.theme-dark .btn-outline-primary { color: #fff; border-color: #6ea8fe; }
+  body.theme-dark a { color: #9ec1ff; }
+</style>
+            
+
+
+<style id="theme-vars">
+  :root{
+    --bg-color: inherit;
+    --text-color: inherit;
+    --card-bg: inherit;
+    --card-text: inherit;
+    --muted-text: inherit;
+  }
+  body.theme-dark{
+    --bg-color: #121212;
+    --text-color: #f2f2f2;
+    --card-bg: #3a3a3a;   /* رمادي غير غامق كثير */
+    --card-text: #ffffff;
+    --muted-text: #d0d0d0;
+  }
+  body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+  body.theme-dark .navbar{
+    background-color: #000 !important;
+  }
+  body.theme-dark .card{
+    background-color: var(--card-bg);
+    color: var(--card-text);
+  }
+  body.theme-dark .text-muted{
+    color: var(--muted-text) !important;
+  }
+
+  /* Dark mode overrides */
+  body.theme-dark .hero { background: linear-gradient(135deg, #0f0f0f, #1a1a1a) !important; }
+  body.theme-dark .bg-light { background-color: #1e1e1e !important; }
+  body.theme-dark .modal-content { background-color: #2a2a2a; color: #fff; }
+  body.theme-dark .form-control, body.theme-dark .form-select { background-color: #2a2a2a; color: #fff; border-color: #444; }
+  body.theme-dark .btn-outline-primary { color: #fff; border-color: #6ea8fe; }
+  body.theme-dark a { color: #9ec1ff; }
+</style>
+            
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style id="lavender-theme">
+
+/* === Lavender Theme Overrides === */
+:root {
+  --lavender-bg: #F4ECFF;
+  --lavender-100: #EEE7FF;
+  --lavender-200: #E6DEFF;
+  --lavender-300: #D8CBFF;
+  --lavender-400: #C2AFFF;
+  --lavender-500: #A688FF;
+  --lavender-600: #8B6BFF;
+  --lavender-700: #6F51E6;
+  --lavender-text: #2D244D;
+  --lavender-muted: #6f6a80;
+  --surface: #ffffff;
+  --card-shadow: 0 6px 20px rgba(111, 81, 230, 0.12);
+}
+
+body {
+  font-family: 'Poppins', 'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif !important;
+  color: var(--lavender-text);
+  background: var(--lavender-bg);
+}
+
+a, .nav-link, .btn-link { color: var(--lavender-700); }
+a:hover { color: var(--lavender-600); }
+
+.navbar, header, .topbar {
+  background: linear-gradient(90deg, var(--lavender-500), var(--lavender-600)) !important;
+  box-shadow: var(--card-shadow);
+}
+.navbar a, .navbar .nav-link, .navbar-brand { color: white !important; }
+
+.hero, .jumbotron, .page-hero {
+  background: linear-gradient(135deg, var(--lavender-100), var(--lavender-300));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--lavender-200);
+  box-shadow: var(--card-shadow);
+  border-radius: 16px;
+}
+
+.btn-primary, .btn-dark, .btn-theme {
+  background: var(--lavender-600) !important;
+  border-color: var(--lavender-600) !important;
+}
+.btn-primary:hover, .btn-dark:hover, .btn-theme:hover {
+  background: var(--lavender-700) !important;
+  border-color: var(--lavender-700) !important;
+}
+
+/* Circular event images */
+.circular-event-img, section[id*="event"] img, .events img, .event-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--lavender-300);
+  box-shadow: var(--card-shadow);
+}
+
+/* Fancy names table */
+table.fancy-names {
+  width: 100%;
+  background: var(--surface);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--lavender-200);
+}
+table.fancy-names thead th {
+  background: linear-gradient(90deg, var(--lavender-300), var(--lavender-400));
+  color: #1f1440;
+  font-weight: 700;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--lavender-300);
+}
+table.fancy-names tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--lavender-200);
+}
+table.fancy-names tbody tr:nth-child(even) { background: var(--lavender-100); }
+table.fancy-names tbody tr:hover { background: var(--lavender-200); }
+
+/* Flags alignment */
+.flag, .flag-btn, .flag-icon {
+  width: 32px; height: 24px; border-radius: 6px; overflow: hidden; display: inline-block;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+.lang-switch { display:flex; gap:10px; align-items:center; }
+
+  </style>
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="cursor-pointer navbar-brand fw-bold text-light" href="index.html" id="brand" data-theme-toggle>
+دليل فعاليات المدينة</a>
+
+      <div class="d-flex align-items-center ms-auto">
+        <img src="img/flag-syria.jpg" id="lang-ar" class="flag mx-1" alt="AR" title="العربية">
+        <img src="img/flag-usa.jpg"   id="lang-en" class="flag mx-1" alt="EN" title="English">
+      </div>
+<div class="d-flex align-items-center ms-3" id="mood-toggle">
+  <span class="cursor-pointer me-2 fw-bold text-light" data-theme-toggle>
+mood</span>
+  <button type="button" class="cursor-pointer btn btn-light p-0 rounded-circle mx-1" id="light-mode" style="width:28px;height:28px;line-height:28px;" data-theme-toggle>
+☀️</button>
+  <button type="button" class="cursor-pointer btn btn-light p-0 rounded-circle mx-1" id="dark-mode"  style="width:28px;height:28px;line-height:28px;" data-theme-toggle>
+🌙</button>
+</div>
+
+
+      <button class="cursor-pointer navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" data-theme-toggle>
+
+        <span class="cursor-pointer navbar-toggler-icon" data-theme-toggle>
+</span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" id="nav-home" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-events" href="events.html">الفعاليات</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-about" href="about.html">عن الدليل</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-contact" href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<main class="container py-5">
+  <h1 id="contact-title" class="text-center mb-4">اتصل بنا</h1>
+
+  <div id="form-alert" class="alert d-none" role="alert"></div>
+
+  <form id="contact-form" class="mx-auto" style="max-width: 640px;">
+    <div class="mb-3">
+      <label id="label-name" class="form-label">الاسم</label>
+      <input type="text" class="form-control" id="name" required>
+    </div>
+    <div class="mb-3">
+      <label id="label-email" class="form-label">البريد الإلكتروني</label>
+      <input type="email" class="form-control" id="email" required>
+    </div>
+    <div class="mb-3">
+      <label id="label-message" class="form-label">الرسالة</label>
+      <textarea class="form-control" id="message" rows="4" required></textarea>
+    </div>
+    <button type="submit" id="submit-btn" class="btn btn-primary">إرسال</button>
+  </form>
+</main>
+
+  <footer class="bg-primary text-light text-center py-3 mt-5">
+    <p id="footer-text" class="mb-0">©️ 2025 دليل فعاليات المدينة | جميع الحقوق محفوظة</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/i18n.js"></script>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const alertBox = document.getElementById('form-alert');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailOk || !message) {
+      alertBox.className = 'alert alert-danger';
+      alertBox.textContent = 'تأكد من إدخال الاسم وبريد صحيح والرسالة.';
+    } else {
+      alertBox.className = 'alert alert-success';
+      alertBox.textContent = 'تم إرسال رسالتك بنجاح!';
+      form.reset();
+    }
+  });
+</script>
+
+<script id="theme-toggle-script">
+(function(){
+  const apply = (mode)=>{
+    if(mode==='dark'){
+      document.body.classList.add('theme-dark');
+    }else{
+      document.body.classList.remove('theme-dark');
+    }
+  };
+  const saved = localStorage.getItem('mood-theme');
+  if(saved){ apply(saved); }
+  window.addEventListener('DOMContentLoaded', ()=>{
+    const lightBtn = document.getElementById('light-mode');
+    const darkBtn  = document.getElementById('dark-mode');
+    if(lightBtn) lightBtn.addEventListener('click', ()=>{ apply('light'); localStorage.setItem('mood-theme','light'); });
+    if(darkBtn)  darkBtn.addEventListener('click',  ()=>{ apply('dark');  localStorage.setItem('mood-theme','dark');  });
+  });
+})();
+</script>
+
+  <script>
+/* === Language Helper: persist & broadcast language across pages === */
+(function(){
+  function setLang(lang){
+    try { localStorage.setItem('site_lang', lang); } catch(e){}
+    document.documentElement.setAttribute('lang', lang);
+    // If page defines a translatePage(lang) function, call it.
+    if (typeof window.translatePage === 'function') {
+      window.translatePage(lang);
+    }
+  }
+  function init(){
+    var saved = null;
+    try { saved = localStorage.getItem('site_lang'); } catch(e){}
+    if (saved) {
+      setLang(saved);
+    }
+    // flag elements by id or class
+    var arEls = document.querySelectorAll('#flag-ar, .flag-ar, [data-flag="ar"]');
+    var enEls = document.querySelectorAll('#flag-us, .flag-us, [data-flag="en"], #flag-en');
+    arEls.forEach(function(el){ el.addEventListener('click', function(){ setLang('ar'); }); });
+    enEls.forEach(function(el){ el.addEventListener('click', function(){ setLang('en'); }); });
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

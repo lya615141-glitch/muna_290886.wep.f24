@@ -1,0 +1,133 @@
+/* Lavender Dark Theme - applies site-wide using CSS variables */
+:root {
+  --bg: #f7f5fb;
+  --surface: #ffffff;
+  --text: #2b2333;
+  --muted: #6d5f7a;
+  --primary: #7e57c2;           /* Lavender */
+  --primary-contrast: #ffffff;
+  --border: #e6def0;
+  --link: #6a4fb3;
+  --link-hover: #5a3ea6;
+  --success: #7ccaa8;
+  --warning: #ffcf66;
+  --danger: #ef6d88;
+}
+
+html[data-theme="dark"] {
+  --bg: #120e17;               /* Deep plum */
+  --surface: #1b1524;          /* Aubergine surface */
+  --text: #efe6ff;             /* Lavender-ice */
+  --muted: #c4b6d8;
+  --primary: #b388ff;          /* Soft bright lavender */
+  --primary-contrast: #0e0a12;
+  --border: #3a2d4a;
+  --link: #c5a7ff;
+  --link-hover: #e0d1ff;
+  --success: #9fe3c2;
+  --warning: #ffd98a;
+  --danger: #ff8fa8;
+}
+
+/* Base */
+html, body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+a { color: var(--link); }
+a:hover, a:focus { color: var(--link-hover); }
+
+/* Navbar */
+.navbar, .navbar .dropdown-menu {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--border);
+}
+html[data-theme="dark"] .navbar, 
+html[data-theme="dark"] .navbar .dropdown-menu {
+  background-color: var(--surface) !important;
+  border-color: var(--border);
+}
+.navbar .nav-link, .navbar-brand {
+  color: var(--text) !important;
+}
+
+/* Cards & Sections */
+.card, .list-group-item, .accordion-item, .toast, .offcanvas, .modal-content {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+.section, .hero, .jumbotron {
+  background: linear-gradient(135deg, var(--surface), var(--bg)) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Tables */
+.table {
+  color: var(--text);
+  --bs-table-bg: var(--surface);
+  --bs-table-striped-bg: rgba(255,255,255,0.04);
+  --bs-table-hover-bg: rgba(255,255,255,0.06);
+  border-color: var(--border);
+}
+.table thead th {
+  border-bottom-color: var(--border);
+}
+
+/* Forms */
+.form-control, .form-select, .input-group-text, .form-check-input {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.form-control::placeholder { color: var(--muted); }
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-contrast);
+}
+.btn-primary:hover, .btn-primary:focus {
+  filter: brightness(0.95);
+}
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+}
+
+/* Badges, alerts */
+.badge.bg-primary, .alert-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-contrast) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Footer */
+footer {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-top: 1px solid var(--border);
+}
+
+/* Utility override for any hardcoded light backgrounds */
+.bg-light, .bg-white {
+  background-color: var(--surface) !important;
+}
+.text-dark { color: var(--text) !important; }
+.border { border-color: var(--border) !important; }
+
+/* Event images keep circular style */
+.event-img, .rounded-circle {
+  border: 2px solid var(--border);
+}
+
+/* Smooth transition */
+* { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
